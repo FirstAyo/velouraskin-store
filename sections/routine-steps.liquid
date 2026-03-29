@@ -1,0 +1,199 @@
+<section class="vs-routine vs-section">
+  <div class="vs-page-width">
+    <div class="vs-routine__layout">
+      <div class="vs-routine__intro">
+        {% if section.settings.eyebrow != blank %}
+          <span class="vs-eyebrow">{{ section.settings.eyebrow }}</span>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="vs-heading-lg">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.body_text != blank %}
+          <div class="vs-body-lg">
+            {{ section.settings.body_text }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank %}
+          <div class="vs-button-row">
+            <a href="{{ section.settings.button_link | default: '#' }}" class="vs-button vs-button--primary">
+              {{ section.settings.button_label }}
+            </a>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="vs-routine__steps">
+        {% for block in section.blocks %}
+          <article class="vs-routine__step vs-card" {{ block.shopify_attributes }}>
+            <div class="vs-routine__step-number">
+              {% if forloop.index < 10 %}
+                0{{ forloop.index }}
+              {% else %}
+                {{ forloop.index }}
+              {% endif %}
+            </div>
+
+            {% if block.settings.title != blank %}
+              <h3 class="vs-heading-md">{{ block.settings.title }}</h3>
+            {% endif %}
+
+            {% if block.settings.text != blank %}
+              <div class="vs-routine__step-text">
+                {{ block.settings.text }}
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .vs-routine__layout {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .vs-routine__intro {
+    position: sticky;
+    top: 24px;
+  }
+
+  .vs-routine__steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .vs-routine__step {
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.78);
+  }
+
+  .vs-routine__step-number {
+    margin-bottom: 18px;
+    font-size: 0.86rem;
+    letter-spacing: 0.16em;
+    color: var(--vs-color-muted);
+  }
+
+  .vs-routine__step-text {
+    color: var(--vs-color-muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 980px) {
+    .vs-routine__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .vs-routine__intro {
+      position: static;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .vs-routine__steps {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Routine Steps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "The ritual"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A simple routine for calm, balanced skin."
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body text",
+      "default": "<p>Guide visitors through a clear, elevated skincare ritual that feels intentional and easy to follow.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the routine"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Routine step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title",
+          "default": "Cleanse"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Step text",
+          "default": "<p>Start with a gentle cleanse to remove buildup while keeping skin comfortable and balanced.</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Routine Steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Cleanse",
+            "text": "<p>Start with Gentle Reset Cleanser to remove buildup without stripping moisture.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Treat",
+            "text": "<p>Apply Dew Serum for lightweight hydration and a fresh, healthy-looking glow.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Moisturize",
+            "text": "<p>Seal in comfort with Barrier Restore Cream for daily hydration and barrier support.</p>"
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "Renew",
+            "text": "<p>Finish with Night Renewal Oil in the evening for overnight nourishment and softness.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,219 @@
+<section class="vs-product-page vs-section">
+  <div class="vs-page-width">
+    <div class="vs-product-page__layout">
+      <div class="vs-product-page__media">
+        {% if product.images.size > 0 %}
+          <div class="vs-product-page__gallery">
+            {% for image in product.images %}
+              <div class="vs-product-page__image-wrap">
+                {{
+                  image
+                  | image_url: width: 1400
+                  | image_tag: class: 'vs-product-page__image', loading: 'lazy', alt: product.title
+                }}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="vs-product-page__image-wrap vs-product-page__image-wrap--empty">
+            <p>No product images available.</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="vs-product-page__info">
+        <span class="vs-eyebrow">Product</span>
+
+        <h1 class="vs-heading-lg">{{ product.title }}</h1>
+
+        <p class="vs-product-page__price">
+          {{ product.selected_or_first_available_variant.price | money }}
+        </p>
+
+        {% if product.description != blank %}
+          <div class="vs-product-page__description">
+            {{ product.description }}
+          </div>
+        {% endif %}
+
+        {% form 'product', product, class: 'vs-product-page__form' %}
+          {% assign current_variant = product.selected_or_first_available_variant %}
+
+          {% if product.variants.size > 1 %}
+            <div class="vs-product-page__field">
+              <label for="ProductVariant-{{ section.id }}">Choose option</label>
+              <select id="ProductVariant-{{ section.id }}" name="id" class="vs-product-page__select">
+                {% for variant in product.variants %}
+                  <option
+                    value="{{ variant.id }}"
+                    {% if variant == current_variant %}
+                      selected="selected"
+                    {% endif %}
+                  >
+                    {{ variant.title }} - {{ variant.price | money }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          {% else %}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+          {% endif %}
+
+          <div class="vs-product-page__field">
+            <label for="Quantity-{{ section.id }}">Quantity</label>
+            <input
+              id="Quantity-{{ section.id }}"
+              type="number"
+              name="quantity"
+              min="1"
+              value="1"
+              class="vs-product-page__quantity"
+            >
+          </div>
+
+          <div class="vs-product-page__actions">
+            <button
+              type="submit"
+              class="vs-button vs-button--primary"
+              {% unless current_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              {% if current_variant.available %}
+                Add to cart
+              {% else %}
+                Sold out
+              {% endif %}
+            </button>
+          </div>
+
+          <div class="vs-product-page__payment-button">
+            {{ form | payment_button }}
+          </div>
+        {% endform %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .vs-product-page__layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 36px;
+    align-items: start;
+  }
+
+  .vs-product-page__gallery {
+    display: grid;
+    gap: 18px;
+  }
+
+  .vs-product-page__image-wrap {
+    overflow: hidden;
+    border-radius: var(--vs-radius-lg);
+    background: #eadfd4;
+    border: 1px solid var(--vs-color-border);
+  }
+
+  .vs-product-page__image-wrap--empty {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--vs-color-muted);
+    background: var(--vs-color-white);
+  }
+
+  .vs-product-page__image {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .vs-product-page__info {
+    position: sticky;
+    top: 24px;
+  }
+
+  .vs-product-page__price {
+    margin: 16px 0 18px;
+    font-size: 1.1rem;
+    color: var(--vs-color-muted);
+  }
+
+  .vs-product-page__description {
+    color: var(--vs-color-muted);
+    line-height: 1.7;
+  }
+
+  .vs-product-page__description p:first-child {
+    margin-top: 0;
+  }
+
+  .vs-product-page__form {
+    margin-top: 28px;
+  }
+
+  .vs-product-page__field + .vs-product-page__field {
+    margin-top: 18px;
+  }
+
+  .vs-product-page__field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: var(--vs-color-text);
+  }
+
+  .vs-product-page__select,
+  .vs-product-page__quantity {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 16px;
+    border-radius: 14px;
+    border: 1px solid var(--vs-color-border);
+    background: var(--vs-color-white);
+    color: var(--vs-color-text);
+  }
+
+  .vs-product-page__quantity {
+    max-width: 120px;
+  }
+
+  .vs-product-page__actions {
+    margin-top: 24px;
+  }
+
+  .vs-product-page__actions .vs-button {
+    width: 100%;
+  }
+
+  .vs-product-page__payment-button {
+    margin-top: 14px;
+  }
+
+  .vs-product-page__payment-button > * {
+    width: 100%;
+  }
+
+  @media (max-width: 980px) {
+    .vs-product-page__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .vs-product-page__info {
+      position: static;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

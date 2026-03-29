@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "eyebrow": "Get in touch",
+        "intro_text": "<p>If you have any questions about our products, your order, or your routine, feel free to reach out.</p>",
+        "show_contact_form": true
+      }
+    }
+  },
+  "order": ["main"]
+}

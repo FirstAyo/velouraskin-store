@@ -1,0 +1,303 @@
+<header class="vs-site-header">
+  <div class="vs-page-width vs-site-header__shell">
+    <div class="vs-site-header__inner">
+      <div class="vs-site-header__brand">
+        <a href="{{ routes.root_url }}" class="vs-site-header__logo">
+          {{ shop.name }}
+        </a>
+      </div>
+
+      <nav class="vs-site-header__nav" aria-label="Primary">
+        {% if section.settings.menu != blank %}
+          {% for link in section.settings.menu.links %}
+            <a href="{{ link.url }}" class="vs-site-header__nav-link">
+              {{ link.title }}
+            </a>
+          {% endfor %}
+        {% endif %}
+      </nav>
+
+      <div class="vs-site-header__actions">
+        {% if shop.customer_accounts_enabled %}
+          <shopify-account class="vs-site-header__icon-link" menu="{{ section.settings.customer_account_menu }}">
+            {{ 'icon-account.svg' | inline_asset_content }}
+          </shopify-account>
+        {% endif %}
+
+        <a href="{{ routes.cart_url }}" class="vs-site-header__icon-link vs-site-header__cart" aria-label="Cart">
+          {% if cart.item_count > 0 %}
+            <span class="vs-site-header__cart-count">{{ cart.item_count }}</span>
+          {% endif %}
+          {{ 'icon-cart.svg' | inline_asset_content }}
+        </a>
+
+        <button
+          type="button"
+          class="vs-site-header__menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="vs-mobile-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="vs-mobile-menu" class="vs-mobile-menu" hidden>
+      {% if section.settings.menu != blank %}
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}" class="vs-mobile-menu__link">
+            {{ link.title }}
+          </a>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+{% stylesheet %}
+  .vs-site-header {
+    position: relative;
+    z-index: 50;
+    padding: 20px 0 12px;
+    background: transparent;
+  }
+
+  .vs-site-header__shell {
+    position: relative;
+  }
+
+  .vs-site-header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .vs-site-header__brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .vs-site-header__logo {
+    font-size: 1.9rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--vs-color-text);
+    text-decoration: none;
+  }
+
+  .vs-site-header__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .vs-site-header__nav-link {
+    position: relative;
+    font-size: 0.95rem;
+    color: var(--vs-color-text);
+    text-decoration: none;
+    transition: var(--vs-transition);
+  }
+
+  .vs-site-header__nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 1px;
+    background: var(--vs-color-text);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: var(--vs-transition);
+  }
+
+  .vs-site-header__nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .vs-site-header__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+
+  .vs-site-header__icon-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    color: var(--vs-color-text);
+    text-decoration: none;
+    transition: var(--vs-transition);
+  }
+
+  .vs-site-header__icon-link:hover {
+    background: rgba(31, 26, 23, 0.06);
+  }
+
+  .vs-site-header__icon-link svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .vs-site-header__cart-count {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--vs-color-text);
+    color: var(--vs-color-white);
+    font-size: 0.7rem;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  .vs-site-header__menu-toggle {
+    display: none;
+    position: relative;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .vs-site-header__menu-toggle span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: var(--vs-color-text);
+    border-radius: 999px;
+    transition: var(--vs-transition);
+  }
+
+  .vs-site-header__menu-toggle[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .vs-site-header__menu-toggle[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .vs-site-header__menu-toggle[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .vs-mobile-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 14px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 18px 48px rgba(31, 26, 23, 0.12);
+  }
+
+  .vs-mobile-menu.is-open {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vs-mobile-menu__link {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 18px;
+    color: var(--vs-color-text);
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.42);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    transition: var(--vs-transition);
+  }
+
+  .vs-mobile-menu__link:hover {
+    background: rgba(255, 255, 255, 0.62);
+  }
+
+  @media (max-width: 980px) {
+    .vs-site-header__inner {
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+    }
+
+    .vs-site-header__nav {
+      display: none;
+    }
+
+    .vs-site-header__menu-toggle {
+      display: inline-flex;
+    }
+  }
+{% endstylesheet %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const toggle = document.querySelector('.vs-site-header__menu-toggle');
+    const menu = document.querySelector('#vs-mobile-menu');
+
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener('click', function () {
+      const isOpen = menu.classList.toggle('is-open');
+      menu.hidden = !isOpen;
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (event) {
+      const clickedInsideMenu = menu.contains(event.target);
+      const clickedToggle = toggle.contains(event.target);
+
+      if (!clickedInsideMenu && !clickedToggle && menu.classList.contains('is-open')) {
+        menu.classList.remove('is-open');
+        menu.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Custom Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation menu"
+    },
+    {
+      "type": "link_list",
+      "id": "customer_account_menu",
+      "label": "Customer account menu",
+      "default": "customer-account-main-menu"
+    }
+  ]
+}
+{% endschema %}

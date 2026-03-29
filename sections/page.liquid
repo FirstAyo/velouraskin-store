@@ -1,0 +1,151 @@
+<section class="vs-page-template vs-section">
+  <div class="vs-page-width">
+    <div class="vs-page-template__header">
+      {% if section.settings.eyebrow != blank %}
+        <span class="vs-eyebrow">{{ section.settings.eyebrow }}</span>
+      {% endif %}
+
+      <h1 class="vs-heading-lg">{{ page.title }}</h1>
+
+      {% if section.settings.intro_text != blank %}
+        <div class="vs-body-lg">
+          {{ section.settings.intro_text }}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="vs-page-template__body vs-card">
+      <div class="vs-page-template__content rte">
+        {{ page.content }}
+      </div>
+
+      {% if section.settings.show_contact_form %}
+        <div class="vs-contact-form">
+          {% form 'contact' %}
+            {% if form.posted_successfully? %}
+              <p class="vs-form-success">Thanks! We’ll get back to you soon.</p>
+            {% endif %}
+
+            {{ form.errors | default_errors }}
+
+            <div class="vs-form-field">
+              <input type="text" name="contact[name]" placeholder="Your name" required>
+            </div>
+
+            <div class="vs-form-field">
+              <input type="email" name="contact[email]" placeholder="Your email" required>
+            </div>
+
+            <div class="vs-form-field">
+              <textarea name="contact[body]" placeholder="Your message" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="vs-button vs-button--primary">Send message</button>
+          {% endform %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .vs-page-template__header {
+    max-width: 760px;
+    margin-bottom: 28px;
+  }
+
+  .vs-page-template__body {
+    padding: 36px;
+    background: rgba(255, 255, 255, 0.82);
+  }
+
+  .vs-page-template__content {
+    max-width: 780px;
+    color: var(--vs-color-text);
+    line-height: 1.8;
+  }
+
+  .vs-contact-form {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px; /* spacing between fields */
+    max-width: 640px;
+  }
+
+  /* each field wrapper */
+  .vs-form-field {
+    margin-bottom: 6px;
+  }
+
+  /* inputs + textarea */
+  .vs-form-field input,
+  .vs-form-field textarea {
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--vs-color-border);
+    background: var(--vs-color-white);
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+  }
+
+  /* focus state (VERY important for UX) */
+  .vs-form-field input:focus,
+  .vs-form-field textarea:focus {
+    outline: none;
+    border-color: #bfae9f;
+    box-shadow: 0 0 0 2px rgba(191, 174, 159, 0.15);
+  }
+
+  /* textarea spacing */
+  .vs-form-field textarea {
+    min-height: 140px;
+    resize: vertical;
+  }
+
+  /* button spacing */
+  .vs-contact-form button {
+    margin-top: 10px;
+    align-self: flex-start;
+  }
+
+  .vs-form-field input,
+  .vs-form-field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--vs-color-border);
+    background: var(--vs-color-white);
+  }
+
+  .vs-form-success {
+    color: green;
+    font-size: 0.95rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Custom Page",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow text",
+      "default": "Our story"
+    },
+    {
+      "type": "richtext",
+      "id": "intro_text",
+      "label": "Intro text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_contact_form",
+      "label": "Show contact form",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

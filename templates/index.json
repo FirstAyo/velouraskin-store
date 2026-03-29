@@ -1,0 +1,126 @@
+{
+  "sections": {
+    "main": {
+      "type": "hello-world",
+      "settings": {}
+    },
+    "brand_values": {
+      "type": "brand-values",
+      "settings": {
+        "eyebrow": "Why velouraskin-store",
+        "heading": "Formulated for calm, balanced skin.",
+        "body_text": "<p>Thoughtful skincare essentials designed to support hydration, comfort, and a more refined everyday routine.</p>"
+      },
+      "blocks": {
+        "value_1": {
+          "type": "value",
+          "settings": {
+            "title": "Barrier-first formulas",
+            "text": "<p>Designed to support skin comfort, hydration, and daily resilience without unnecessary complexity.</p>"
+          }
+        },
+        "value_2": {
+          "type": "value",
+          "settings": {
+            "title": "Simple daily rituals",
+            "text": "<p>Skincare that fits real routines with elevated textures, clean layouts, and a focused product story.</p>"
+          }
+        },
+        "value_3": {
+          "type": "value",
+          "settings": {
+            "title": "Clean elevated experience",
+            "text": "<p>A premium brand presentation with thoughtful design, intentional messaging, and editable Shopify sections.</p>"
+          }
+        }
+      },
+      "block_order": ["value_1", "value_2", "value_3"]
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Best sellers",
+        "heading": "The essentials your routine will keep reaching for.",
+        "body_text": "<p>Choose a featured collection to highlight core products and create a stronger storefront experience.</p>",
+        "products_to_show": 4,
+        "button_label": "Shop all"
+      }
+    },
+    "routine_steps": {
+      "type": "routine-steps",
+      "settings": {
+        "eyebrow": "The ritual",
+        "heading": "A simple routine for calm, balanced skin.",
+        "body_text": "<p>Guide visitors through a clear, elevated skincare ritual that feels intentional and easy to follow.</p>",
+        "button_label": "Shop the routine"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Cleanse",
+            "text": "<p>Start with Gentle Reset Cleanser to remove buildup without stripping moisture.</p>"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Treat",
+            "text": "<p>Apply Dew Serum for lightweight hydration and a fresh, healthy-looking glow.</p>"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Moisturize",
+            "text": "<p>Seal in comfort with Barrier Restore Cream for daily hydration and barrier support.</p>"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Renew",
+            "text": "<p>Finish with Night Renewal Oil in the evening for overnight nourishment and softness.</p>"
+          }
+        }
+      },
+      "block_order": ["step_1", "step_2", "step_3", "step_4"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "Loved by customers",
+        "heading": "Loved for the way it feels and the way it works.",
+        "body_text": "<p>Add a layer of trust and social proof with polished, editable testimonial cards.</p>"
+      },
+      "blocks": {
+        "testimonial_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>My skin feels calmer within minutes. The texture is beautiful, and the routine feels genuinely luxurious.</p>",
+            "author": "Ava",
+            "detail": "Verified customer"
+          }
+        },
+        "testimonial_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Finally, a moisturizer that feels rich without being heavy. My skin looks healthier and more balanced.</p>",
+            "author": "Mia",
+            "detail": "Verified customer"
+          }
+        },
+        "testimonial_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>The cleanser and serum have become daily staples. Simple, effective, and beautifully packaged.</p>",
+            "author": "Sofia",
+            "detail": "Verified customer"
+          }
+        }
+      },
+      "block_order": ["testimonial_1", "testimonial_2", "testimonial_3"]
+    }
+  },
+  "order": ["main", "brand_values", "featured_collection", "routine_steps", "testimonials"]
+}

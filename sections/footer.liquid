@@ -1,0 +1,240 @@
+<footer class="vs-footer">
+  <div class="vs-page-width">
+    <div class="vs-footer__grid">
+      <div class="vs-footer__brand">
+        {% if section.settings.brand_heading != blank %}
+          <h2 class="vs-footer__title">{{ section.settings.brand_heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.brand_text != blank %}
+          <div class="vs-footer__text">
+            {{ section.settings.brand_text }}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="vs-footer__nav-group">
+        {% if section.settings.menu_1_heading != blank %}
+          <h3 class="vs-footer__heading">{{ section.settings.menu_1_heading }}</h3>
+        {% endif %}
+
+        {% if section.settings.menu_1 != blank %}
+          <ul class="vs-footer__links">
+            {% for link in section.settings.menu_1.links %}
+              <li>
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="vs-footer__nav-group">
+        {% if section.settings.menu_2_heading != blank %}
+          <h3 class="vs-footer__heading">{{ section.settings.menu_2_heading }}</h3>
+        {% endif %}
+
+        {% if section.settings.menu_2 != blank %}
+          <ul class="vs-footer__links">
+            {% for link in section.settings.menu_2.links %}
+              <li>
+                <a href="{{ link.url }}">{{ link.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="vs-footer__newsletter">
+        {% if section.settings.newsletter_heading != blank %}
+          <h3 class="vs-footer__heading">{{ section.settings.newsletter_heading }}</h3>
+        {% endif %}
+
+        {% if section.settings.newsletter_text != blank %}
+          <div class="vs-footer__text">
+            {{ section.settings.newsletter_text }}
+          </div>
+        {% endif %}
+
+        {% form 'customer', class: 'vs-footer__form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+
+          <label for="FooterEmail" class="visually-hidden">Email</label>
+          <input
+            id="FooterEmail"
+            type="email"
+            name="contact[email]"
+            class="vs-footer__input"
+            placeholder="Enter your email"
+            required
+          >
+
+          <button type="submit" class="vs-button vs-button--primary">Subscribe</button>
+        {% endform %}
+      </div>
+    </div>
+
+    <div class="vs-footer__bottom">
+      <p class="vs-footer__copyright">
+        © {{ 'now' | date: '%Y' }}
+        {{ shop.name }}. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .vs-footer {
+    padding: 72px 0 28px;
+    background: #ede3d8;
+    margin-top: 40px;
+    border-top: 1px solid var(--vs-color-border);
+  }
+
+  .vs-footer__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 0.8fr 1fr;
+    gap: 28px;
+  }
+
+  .vs-footer__title {
+    margin: 0 0 14px;
+    font-family: var(--vs-font-heading);
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .vs-footer__heading {
+    margin: 0 0 14px;
+    font-family: var(--vs-font-heading);
+    font-size: 1.1rem;
+    line-height: 1.1;
+  }
+
+  .vs-footer__text {
+    color: var(--vs-color-muted);
+    line-height: 1.7;
+  }
+
+  .vs-footer__text p {
+    margin: 0;
+  }
+
+  .vs-footer__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .vs-footer__links li + li {
+    margin-top: 10px;
+  }
+
+  .vs-footer__links a {
+    color: var(--vs-color-text);
+    text-decoration: none;
+    transition: var(--vs-transition);
+  }
+
+  .vs-footer__links a:hover {
+    opacity: 0.7;
+  }
+
+  .vs-footer__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .vs-footer__input {
+    min-height: 50px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--vs-color-border);
+    background: var(--vs-color-white);
+    color: var(--vs-color-text);
+  }
+
+  .vs-footer__bottom {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(31, 26, 23, 0.1);
+  }
+
+  .vs-footer__copyright {
+    margin: 0;
+    color: var(--vs-color-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 1100px) {
+    .vs-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .vs-footer {
+      padding: 56px 0 24px;
+    }
+
+    .vs-footer__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Custom Footer",
+  "settings": [
+    {
+      "type": "text",
+      "id": "brand_heading",
+      "label": "Brand heading",
+      "default": "velouraskin-store"
+    },
+    {
+      "type": "richtext",
+      "id": "brand_text",
+      "label": "Brand text",
+      "default": "<p>Elevated skincare essentials designed for calm, balanced, radiant skin and a more refined daily ritual.</p>"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_heading",
+      "label": "First menu heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "First menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_heading",
+      "label": "Second menu heading",
+      "default": "About"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Second menu"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Stay close to the ritual"
+    },
+    {
+      "type": "richtext",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "<p>Get skincare tips, launch updates, and exclusive offers delivered to your inbox.</p>"
+    }
+  ]
+}
+{% endschema %}
